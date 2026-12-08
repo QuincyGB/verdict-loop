@@ -1946,3 +1946,45 @@ spent this pass: $0.07 | spent today: $0.07 of $0.10 cap
 </details>
 
 <!-- entry spent_usd=0.070000 cumulative_usd=3.035000 -->
+## 2026-12-08 — live run
+
+- **Balance guard:** payer held $0.881085 USDC; planned spend $0.07.
+- **Tokens screened:**
+  - Wrapped Ether (Base) (WETH): verdict **SOLID**, risk 8.2 → **WOULD_BUY** (SOLID with risk score 8.2 <= max 40)
+    - take: WETH (Wrapped Ether) trades at $1452.72 on uniswap with $72.98M in liquidity. On the positive side: Deep liquidity ($72,980,230) — the book
+    - settlement tx: [`0x8953218de3e5af9501563682a1dc9b194801b84327a4b2d875fd1c42c468d504`](https://basescan.org/tx/0x8953218de3e5af9501563682a1dc9b194801b84327a4b2d875fd1c42c468d504)
+  - Aerodrome AERO (Base) (AERO): verdict **SOLID**, risk 12.7 → **WOULD_BUY** (SOLID with risk score 12.7 <= max 40)
+    - take: AERO (Aerodrome) trades at $0.3115 on aerodrome with $2.32M in liquidity. On the positive side: Deep liquidity ($2,318,045) — the book can a
+    - settlement tx: [`0xf234979c1e7709f8c1d2025650cd19c91efd9daf5be865da60952490609c2f7b`](https://basescan.org/tx/0xf234979c1e7709f8c1d2025650cd19c91efd9daf5be865da60952490609c2f7b)
+- **Settled pre-flight:**
+  - https://token-verdict-production.up.railway.app/v1/verdict: Settled knows this endpoint, status live, quality 76/100, delivery VERIFIED by a Settled test purchase, latest receipt had nothing to compare (no usable sample in Settled's listing) — proceeding on verified delivery
+- **Services vetted:**
+  - https://token-verdict-production.up.railway.app/v1/verdict: verdict **TRUSTED**, trust 90 → **ADOPT** (TRUSTED with trust score 90 >= min 80)
+    - settlement tx: [`0x06437fe170b8208ebf03d3b153dd21929a116ebc161f24676ac753026605a251`](https://basescan.org/tx/0x06437fe170b8208ebf03d3b153dd21929a116ebc161f24676ac753026605a251)
+- **Calls:** 3 planned, 0 errors.
+- **Spent:** $0.07 this run ($0.07 today of $0.10 cap) · **Cumulative logged spend: $3.110000**
+
+<details><summary>Full run output</summary>
+
+```text
+=== verdict-loop pass @ 2026-12-08T12:57:06Z — mode: LIVE ===
+payer: 0xa4f183a6799F0310FcCC545B07F2DcC960223de2 | daily cap: $0.10 | already spent today: $0.00
+balance guard: payer holds $0.881085 USDC on Base; planned spend $0.07
+[token] Wrapped Ether (Base) (WETH): verdict SOLID risk 8.2 -> WOULD_BUY (SOLID with risk score 8.2 <= max 40)
+        take: WETH (Wrapped Ether) trades at $1452.72 on uniswap with $72.98M in liquidity. On the positive side: Deep liquidity ($72,980,230) — the book 
+        settlement tx: 0x8953218de3e5af9501563682a1dc9b194801b84327a4b2d875fd1c42c468d504
+[token] Aerodrome AERO (Base) (AERO): verdict SOLID risk 12.7 -> WOULD_BUY (SOLID with risk score 12.7 <= max 40)
+        take: AERO (Aerodrome) trades at $0.3115 on aerodrome with $2.32M in liquidity. On the positive side: Deep liquidity ($2,318,045) — the book can a
+        settlement tx: 0xf234979c1e7709f8c1d2025650cd19c91efd9daf5be865da60952490609c2f7b
+[settled] https://token-verdict-production.up.railway.app/v1/verdict: Settled knows this endpoint, status live, quality 76/100, delivery VERIFIED by a Settled test purchase, latest receipt had nothing to compare (no usable sample in Settled's listing) — proceeding on verified delivery
+[service] https://token-verdict-production.up.railway.app/v1/verdict: verdict TRUSTED trust 90 -> ADOPT (TRUSTED with trust score 90 >= min 80)
+        corroborated by Settled: its scout's test purchase of this endpoint delivered as advertised — the adoption stands on RouteVerdict's rule alone; Settled only confirms it
+        settlement tx: 0x06437fe170b8208ebf03d3b153dd21929a116ebc161f24676ac753026605a251
+--- summary ---
+calls planned: 3 | errors: 0
+spent this pass: $0.075 | spent today: $0.075 of $0.10 cap
+```
+
+</details>
+
+<!-- entry spent_usd=0.075000 cumulative_usd=3.110000 -->
